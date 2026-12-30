@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -8,9 +7,28 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { notFound } from "next/navigation";
+import ProjectVisual from "../../components/ProjectVisual";
 import ScrollReveal from "../../components/ScrollReveal";
 import SectionLabel from "../../components/SectionLabel";
 import { projects } from "../../data/project";
+
+const headings = {
+  website: {
+    overview: "A complete digital foundation, not just a website.",
+    delivered: "One connected experience across every digital touchpoint.",
+    note: "The visible experience and the infrastructure behind it were handled as one coordinated engagement.",
+  },
+  election: {
+    overview: "Supporting a legal community at the ballot.",
+    delivered: "Practical support for an important process.",
+    note: "Technology and technical support for associations and legal communities.",
+  },
+  product: {
+    overview: "Built by Cyntonisca.",
+    delivered: "Designed around real work.",
+    note: "Speak to us to learn more or arrange a walkthrough.",
+  },
+};
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -43,6 +61,7 @@ export default async function ProjectDetailPage({
   }
 
   const project = projects[projectIndex];
+  const copy = headings[project.kind];
   const nextProject = projects[(projectIndex + 1) % projects.length];
 
   return (
@@ -59,7 +78,7 @@ export default async function ProjectDetailPage({
 
           <div className="mt-14 grid gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:items-end lg:gap-20">
             <div>
-              <h1 className="mt-8 max-w-[13ch] text-5xl font-medium leading-[0.96] tracking-[-0.065em] sm:text-6xl lg:text-7xl xl:text-[88px]">
+              <h1 className={`mt-8 font-medium leading-[0.96] tracking-[-0.065em] ${project.name.length > 40 ? "max-w-[18ch] text-4xl sm:text-5xl lg:text-6xl" : "max-w-[13ch] text-5xl sm:text-6xl lg:text-7xl xl:text-[88px]"}`}>
                 {project.name}
               </h1>
             </div>
@@ -67,6 +86,7 @@ export default async function ProjectDetailPage({
               <p className="max-w-xl text-base leading-8 text-[#405464] sm:text-lg">
                 {project.summary}
               </p>
+              {project.website && (
               <a
                 href={project.website}
                 target="_blank"
@@ -76,6 +96,7 @@ export default async function ProjectDetailPage({
                 Visit live website
                 <ExternalLink className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
+              )}
             </div>
           </div>
         </div>
@@ -83,23 +104,16 @@ export default async function ProjectDetailPage({
 
       <section className="px-4 pb-4 sm:px-8 sm:pb-8 lg:px-12 lg:pb-12 xl:px-16">
         <div className="relative mx-auto h-[58svh] min-h-[420px] max-w-[1504px] overflow-hidden rounded-[24px] sm:h-[64svh] sm:min-h-[500px] sm:rounded-[28px] lg:h-[70svh] lg:min-h-[560px] lg:max-h-[780px] lg:rounded-[32px]">
-          <Image
-            src={project.image}
-            alt={project.imageAlt}
-            fill
-            priority
-            sizes="(min-width: 1536px) 1504px, calc(100vw - 32px)"
-            className="object-cover object-top"
-          />
+          <ProjectVisual project={project} priority sizes="(min-width: 1536px) 1504px, calc(100vw - 32px)" />
         </div>
       </section>
 
       <section className="px-6 py-24 sm:px-10 sm:py-28 lg:px-16 lg:py-36 xl:px-20">
         <div className="mx-auto grid max-w-[1376px] gap-14 lg:grid-cols-[0.72fr_1.28fr] lg:gap-24">
           <ScrollReveal>
-            <SectionLabel>Project overview</SectionLabel>
+            <SectionLabel>{project.kind === "product" ? "Product overview" : "Project overview"}</SectionLabel>
             <h2 className="mt-7 text-4xl font-medium leading-[1.02] tracking-[-0.055em] sm:text-5xl lg:text-6xl">
-              A complete digital foundation, not just a website.
+              {copy.overview}
             </h2>
           </ScrollReveal>
 
@@ -112,6 +126,7 @@ export default async function ProjectDetailPage({
                 {paragraph}
               </p>
             ))}
+            {project.website ? (
             <a
               href={project.website}
               target="_blank"
@@ -121,6 +136,12 @@ export default async function ProjectDetailPage({
               Experience the website
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
+            ) : (
+              <Link href="/contact" className="group inline-flex items-center gap-3 pb-1.5 pt-3 text-sm font-semibold">
+                Talk to us about this
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </Link>
+            )}
           </ScrollReveal>
         </div>
       </section>
@@ -129,13 +150,13 @@ export default async function ProjectDetailPage({
         <div className="mx-auto max-w-[1376px]">
           <ScrollReveal className="grid gap-8 lg:grid-cols-2 lg:items-end">
             <div>
-              <SectionLabel light>What we delivered</SectionLabel>
+              <SectionLabel light>{project.kind === "product" ? "What it covers" : "What we delivered"}</SectionLabel>
               <h2 className="mt-7 text-4xl font-medium leading-[1.02] tracking-[-0.055em] sm:text-5xl lg:text-6xl">
-                One connected experience across every digital touchpoint.
+                {copy.delivered}
               </h2>
             </div>
             <p className="max-w-lg text-base leading-8 text-white/58 lg:justify-self-end">
-              The visible experience and the infrastructure behind it were handled as one coordinated engagement.
+              {copy.note}
             </p>
           </ScrollReveal>
 
@@ -158,6 +179,7 @@ export default async function ProjectDetailPage({
         </div>
       </section>
 
+      {project.outcomes.length > 0 && (
       <section className="bg-[#dce8ef] px-6 py-24 sm:px-10 sm:py-28 lg:px-16 lg:py-36 xl:px-20">
         <div className="mx-auto grid max-w-[1376px] gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-24">
           <ScrollReveal>
@@ -183,6 +205,7 @@ export default async function ProjectDetailPage({
           </div>
         </div>
       </section>
+      )}
 
       <section className="px-4 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28 xl:px-16">
         <ScrollReveal className="mx-auto max-w-[1376px]">
@@ -192,13 +215,7 @@ export default async function ProjectDetailPage({
             className="group mt-8 grid overflow-hidden rounded-[24px] bg-white shadow-[0_16px_45px_rgba(12,33,51,0.06)] sm:rounded-[28px] lg:grid-cols-[0.92fr_1.08fr]"
           >
             <div className="relative min-h-[330px] overflow-hidden sm:min-h-[430px]">
-              <Image
-                src={nextProject.image}
-                alt={nextProject.imageAlt}
-                fill
-                sizes="(min-width: 1024px) 46vw, 100vw"
-                className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-              />
+              <ProjectVisual project={nextProject} sizes="(min-width: 1024px) 46vw, 100vw" />
             </div>
             <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-14 xl:p-16">
               <h2 className="mt-8 max-w-[12ch] text-4xl font-medium leading-[1.02] tracking-[-0.055em] sm:text-5xl lg:text-6xl">

@@ -54,7 +54,7 @@ export default async function ServiceDetailPage({
 
           <div className="grid gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:items-end lg:gap-20">
             <div>
-              <h1 className="mt-8 max-w-[12ch] text-5xl font-medium leading-[0.96] tracking-[-0.065em] sm:text-6xl lg:text-7xl xl:text-[88px]">
+              <h1 className={`mt-8 font-medium leading-[0.96] tracking-[-0.065em] ${service.title.length > 30 ? "max-w-[16ch] text-4xl sm:text-5xl lg:text-6xl" : "max-w-[12ch] text-5xl sm:text-6xl lg:text-7xl xl:text-[88px]"}`}>
                 {service.title}
               </h1>
             </div>
@@ -97,6 +97,12 @@ export default async function ServiceDetailPage({
                 {paragraph}
               </p>
             ))}
+            {service.link && (
+              <a href={service.link} target="_blank" rel="noreferrer" className="mr-8 inline-flex items-center gap-1 pb-1.5 pt-3 text-sm font-semibold">
+                Learn more
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            )}
             <Link
               href="/contact"
               className="group inline-flex items-center gap-1 pb-1.5 pt-3 text-sm font-semibold"
@@ -108,6 +114,7 @@ export default async function ServiceDetailPage({
         </div>
       </section>
 
+      {service.offerings.length > 0 && (
       <section className="bg-[#071521] px-4 py-24 text-white sm:px-8 sm:py-28 lg:px-12 lg:py-36 xl:px-16">
         <div className="mx-auto max-w-[1376px]">
           <ScrollReveal className="grid gap-8 lg:grid-cols-2 lg:items-end">
@@ -143,7 +150,9 @@ export default async function ServiceDetailPage({
           </div>
         </div>
       </section>
+      )}
 
+      {service.outcomes.length > 0 && (
       <section className="bg-[#dce8ef] px-6 py-24 sm:px-10 sm:py-28 lg:px-16 lg:py-36 xl:px-20">
         <div className="mx-auto grid max-w-[1376px] gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-24">
           <ScrollReveal>
@@ -169,6 +178,7 @@ export default async function ServiceDetailPage({
           </div>
         </div>
       </section>
+      )}
 
       <section className="px-4 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28 xl:px-16">
         <ScrollReveal className="mx-auto max-w-[1376px]">

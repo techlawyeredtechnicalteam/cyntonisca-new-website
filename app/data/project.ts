@@ -1,3 +1,5 @@
+import { Scale, type LucideIcon } from "lucide-react";
+
 export type ProcessStep = {
   title: string;
   description: string;
@@ -16,10 +18,17 @@ export type ProjectMockup = {
 
 export type Project = {
   slug: string;
+  kind: "website" | "election" | "product";
   name: string;
-  website: string;
-  image: string;
-  imageAlt: string;
+  website?: string;
+  /** Without an image, a branded cover is drawn from logo or icon. */
+  image?: string;
+  imageAlt?: string;
+  /** Which part of the image to keep when cropped. Defaults to "top". */
+  imagePosition?: string;
+  logo?: { src: string; width: number; height: number };
+  icon?: LucideIcon;
+  coverText?: string;
   summary: string;
   paragraphs: string[];
   services: string[];
@@ -29,6 +38,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "rock-and-paper-lp",
+    kind: "website",
     name: "Rock & Paper LP",
     website: "https://www.rockandpaperlp.com/",
     image: "/images/projects/rock-and-paper-lp.png",
@@ -52,6 +62,7 @@ export const projects: Project[] = [
   },
   {
     slug: "justus-law",
+    kind: "website",
     name: "Justus Law",
     website: "https://www.justus-law.com/",
     image: "/images/projects/justus-law.png",
@@ -74,26 +85,99 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "the-royal-partners",
-    name: "The Royal Partners",
-    website: "https://the-royal-partners.vercel.app/",
-    image: "/images/projects/the-royal-partners.png",
-    imageAlt: "The Royal Partners website homepage",
+    slug: "amas-and-rhod-law",
+    kind: "website",
+    name: "Amas & Rhod Law",
+    website: "https://amasandrhodlaw.com/",
+    image: "/images/projects/amas-and-rhod-law.png",
+    imageAlt: "Amas & Rhod Law website homepage",
     summary:
-      "A polished and accessible website that gives a Lagos legal practice a distinctive, modern digital home.",
+      "A clear, client-focused website for a law firm practising across maritime, entertainment, immigration, family, and property law.",
     paragraphs: [
-      "Cyntonisca developed The Royal Partners' website to present the practice with greater clarity, balancing a premium visual identity with straightforward access to its people and practice areas.",
-      "We also support the email and domain systems behind the website, bringing the firm's core digital touchpoints into one coordinated setup.",
+      "Cyntonisca developed the Amas & Rhod Law website to introduce the firm, its team, and its practice areas, and to make booking an appointment straightforward.",
+      "The site also gives the firm a home for its thinking, with legal insights and scholarly publications by its lawyers presented alongside client feedback.",
     ],
-    services: [
-      "Website development",
-      "Email management",
-      "Domain management",
-    ],
+    services: ["Website development", "Insights & publications", "Appointment booking"],
     outcomes: [
-      "A distinctive website that reflects the firm's positioning",
-      "Clearer presentation of services, people, and client pathways",
-      "Coordinated email and domain management",
+      "Clear presentation of the firm's practice areas and people",
+      "A direct route for prospective clients to book an appointment",
+      "A dedicated place for the firm's articles and publications",
     ],
   },
+  {
+    slug: "nba-eti-osa-election-2026",
+    kind: "election",
+    name: "NBA Eti-Osa Election 2026",
+    logo: { src: "/images/partners/nba-eti-osa.png", width: 498, height: 78 },
+    coverText: "Election 2026",
+    summary:
+      "Technology support for the 2026 election of the Nigerian Bar Association, Eti-Osa Branch (The Coastline Bar).",
+    paragraphs: [
+      "Cyntonisca worked with the Nigerian Bar Association, Eti-Osa Branch, on its 2026 election, bringing our understanding of the legal community to a process its members depend on.",
+    ],
+    services: ["Election support", "Technical support"],
+    outcomes: [],
+  },
+  {
+    slug: "awla-nigeria-election-2026",
+    kind: "election",
+    name: "African Women Lawyers Association Nigerian Branch Election 2026",
+    logo: { src: "/images/partners/awla-nigeria.png", width: 447, height: 447 },
+    coverText: "Election 2026",
+    summary:
+      "Technology support for the 2026 election of the African Women Lawyers Association, Nigerian Branch.",
+    paragraphs: [
+      "Cyntonisca worked with the African Women Lawyers Association, Nigerian Branch, on its 2026 election, supporting an association that brings women in the legal profession together.",
+    ],
+    services: ["Election support", "Technical support"],
+    outcomes: [],
+  },
+  {
+    slug: "legalflow",
+    kind: "product",
+    name: "Legalflow",
+    icon: Scale,
+    coverText: "A smart law office",
+    summary: "A smart law office for lawyers and law firms.",
+    paragraphs: [
+      "Legalflow is Cyntonisca's smart law office, designed around the way lawyers and law firms work.",
+    ],
+    services: ["Smart law office"],
+    outcomes: [],
+  },
+  {
+    slug: "telecourt",
+    kind: "product",
+    name: "TeleCourt",
+    image: "/images/projects/telecourt.png",
+    imageAlt: "TeleCourt dashboard showing scheduled virtual court sessions",
+    imagePosition: "left top",
+    summary:
+      "A virtual court management system that brings the courtroom online for judges, lawyers, and litigants.",
+    paragraphs: [
+      "TeleCourt is Cyntonisca's custom-built virtual court platform. It gives courts one place to schedule and run virtual sessions, and gives counsel a clear view of their cases and adjourned dates.",
+    ],
+    services: ["Virtual court sessions", "Session scheduling", "Case management"],
+    outcomes: [],
+  },
+  {
+    slug: "proplex",
+    kind: "product",
+    name: "PropLex",
+    website: "https://proplex.com.ng/",
+    image: "/images/projects/proplex.png",
+    imageAlt: "PropLex property management portal sign-in page",
+    imagePosition: "center",
+    summary:
+      "A property management system for Nigerian property lawyers, covering buildings, landlords, tenants, and rent.",
+    paragraphs: [
+      "PropLex is Cyntonisca's property management system for Nigerian lawyers. It brings buildings, landlords, tenants, and rent tracking into one secure portal.",
+      "Automatic email reminders help firms keep on top of rent, and the portal works on both phone and laptop.",
+    ],
+    services: ["Property management", "Rent tracking", "Email reminders"],
+    outcomes: [],
+  },
 ];
+
+export const clientWork = projects.filter((project) => project.kind !== "product");
+export const products = projects.filter((project) => project.kind === "product");

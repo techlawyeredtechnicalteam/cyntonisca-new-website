@@ -10,10 +10,13 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { HomeHero } from "./components/HomeHero";
+import Partnerships from "./components/Partnerships";
+import ProjectCard from "./components/ProjectCard";
+import ProjectVisual from "./components/ProjectVisual";
 import ScrollReveal from "./components/ScrollReveal";
 import SectionLabel from "./components/SectionLabel";
 import TechStack from "./components/TechStack";
-import { projects } from "./data/project";
+import { clientWork, products } from "./data/project";
 import { services } from "./data/services";
 import aboutImage from "../public/images/about.jpg";
 import ceoImage from "../public/images/ceo.jpg";
@@ -26,8 +29,8 @@ const principles = [
   },
   {
     icon: Globe2,
-    title: "Local context, global quality",
-    description: "We understand Nigerian legal practice and build to standards that support ambitious organisations.",
+    title: "African context, global quality",
+    description: "We understand how legal work happens across Africa and build to standards that support ambitious organisations.",
   },
   {
     icon: ShieldCheck,
@@ -48,6 +51,8 @@ const serviceSummaries: Record<string, string> = {
   "mobile-development": "Focused mobile experiences designed around real workflows, reliability, and long-term product growth.",
   "legal-solutions": "Practical legal and compliance support that helps digital businesses move forward with confidence.",
   "domain-email-management": "Dependable domains, branded email, and digital infrastructure managed without the technical burden.",
+  "technical-support": "Technical support for law firms, associations, and law communities.",
+  "global-legal-digital-foundation-initiative": "A United Nations approved initiative.",
 };
 
 const positioning = ["Legal insight", "Product strategy", "Design & engineering", "Digital transformation"];
@@ -79,7 +84,7 @@ export default function Home() {
             </div>
             <div className="lg:pt-12">
               <p className="max-w-2xl text-lg leading-8 text-[#405464] sm:text-xl sm:leading-9">
-                We help legal and professional organisations modernise how they work, serve clients, and deliver trusted services. Our approach brings legal insight, product thinking, and engineering into one clear process.
+                We help legal and professional organisations across Africa modernise how they work, serve clients, and deliver trusted services. Our approach brings legal insight, product thinking, and engineering into one clear process.
               </p>
               <Link href="/about" className="group mt-8 inline-flex items-center gap-3 border-b border-[#0c2133] pb-1 text-sm font-semibold">
                 Learn more about us
@@ -100,7 +105,7 @@ export default function Home() {
           </ScrollReveal>
 
           <div className="mt-0 grid border-x border-b border-[#0c2133]/15 sm:grid-cols-2 lg:grid-cols-4">
-            {["Legal-first", "Nigeria-rooted", "End-to-end delivery", "Built to evolve"].map((item, index) => (
+            {["Legal-first", "Africa-focused", "End-to-end delivery", "Built to evolve"].map((item, index) => (
               <ScrollReveal key={item} delay={index * 70} className="border-b border-[#0c2133]/15 p-6 last:border-b-0 sm:p-8 sm:[&:nth-child(odd)]:border-r lg:border-b-0 lg:border-r lg:last:border-r-0">
                 <span className="text-[10px] font-semibold text-[#315c7c]">0{index + 1}</span>
                 <p className="mt-8 text-lg font-medium tracking-[-0.03em]">{item}</p>
@@ -116,7 +121,7 @@ export default function Home() {
             <div>
               <SectionLabel light>What we do</SectionLabel>
               <h2 className="mt-7 text-4xl font-medium leading-[1.02] tracking-[-0.055em] sm:text-5xl lg:text-6xl">
-                Digital solutions for modern legal work.
+                Digital solutions for modern legal work in Africa.
               </h2>
             </div>
             <p className="max-w-md text-base leading-7 text-white/60">From public-facing experiences to the infrastructure behind them, we help organisations move with clarity and confidence.</p>
@@ -124,7 +129,7 @@ export default function Home() {
 
           <div className="grid md:grid-cols-2">
             {services.map((service, index) => {
-              const Icon = service.offerings[0].icon;
+              const Icon = service.icon ?? service.offerings[0].icon;
               return (
                 <ScrollReveal key={service.slug} delay={(index % 2) * 90} className={`group border-b border-white/15 py-10 transition-colors duration-300 hover:bg-white/[0.035] md:p-10 ${index % 2 === 0 ? "md:border-r" : "md:pl-12"}`}>
                   <div className="flex items-start justify-between gap-5">
@@ -138,7 +143,7 @@ export default function Home() {
                   <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-xs text-white/45">
                     {service.offerings.slice(0, 3).map((offering) => <span key={offering.title}>{offering.title}</span>)}
                   </div>
-                  <Link href="/services" className="mt-9 inline-flex items-center gap-3 text-sm font-semibold text-white">
+                  <Link href={`/services/${service.slug}`} className="mt-9 inline-flex items-center gap-3 text-sm font-semibold text-white">
                     Explore service <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </Link>
                 </ScrollReveal>
@@ -184,7 +189,7 @@ export default function Home() {
           </ScrollReveal>
 
           <div className="mt-12 grid gap-8 lg:grid-cols-2">
-            {projects.slice(0, 2).map((project, index) => (
+            {clientWork.slice(0, 2).map((project, index) => (
               <ScrollReveal
                 key={project.slug}
                 as="article"
@@ -196,13 +201,7 @@ export default function Home() {
                   className="relative block aspect-[4/3] overflow-hidden rounded-[24px] bg-[#dce8ef] sm:rounded-[28px]"
                   aria-label={`View ${project.name} project`}
                 >
-                  <Image
-                    src={project.image}
-                    alt={project.imageAlt}
-                    fill
-                    sizes="(min-width: 1024px) 50vw, 100vw"
-                    className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-                  />
+                  <ProjectVisual project={project} sizes="(min-width: 1024px) 50vw, 100vw" />
                 </Link>
                 <div className="flex items-start justify-between gap-6 border-b border-[#0c2133]/16 py-6">
                   <div>
@@ -221,6 +220,22 @@ export default function Home() {
                     <ArrowUpRight className="h-4 w-4" />
                   </Link>
                 </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="products" className="scroll-mt-24 px-6 pb-24 sm:px-10 sm:pb-28 lg:px-16 lg:pb-36 xl:px-20">
+        <div className="mx-auto max-w-[1440px]">
+          <ScrollReveal>
+            <SectionLabel>Our products</SectionLabel>
+            <h2 className="mt-7 max-w-4xl text-4xl font-medium leading-[1.02] tracking-[-0.055em] sm:text-5xl lg:text-6xl">Platforms we have built for law, courts, and property.</h2>
+          </ScrollReveal>
+          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+            {products.map((product, index) => (
+              <ScrollReveal key={product.slug} delay={index * 70} className="h-full">
+                <ProjectCard project={product} />
               </ScrollReveal>
             ))}
           </div>
@@ -263,6 +278,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Partnerships />
 
       <TechStack />
     </div>

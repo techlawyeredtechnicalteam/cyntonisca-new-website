@@ -11,6 +11,9 @@ import approachImage from "../../public/images/about-approach.jpg";
 import ceoImage from "../../public/images/ceo.jpg";
 import frontendImage from "../../public/images/frontend.jpeg";
 import principlesImage from "../../public/images/touch.jpg";
+import badiruImage from "../../public/images/team/badiru-sulaiman-abiodun.webp";
+import mubaraqImage from "../../public/images/team/mubaraq-ihima-salihu.webp";
+import muhammadImage from "../../public/images/team/muhammad-abiodun-soluoku.webp";
 
 export const metadata: Metadata = {
   title: "About Us | Cyntonisca",
@@ -51,6 +54,7 @@ type TeamMember = {
   initials: string;
   bio: string;
   image?: StaticImageData;
+  imagePosition?: string;
 };
 
 const team: TeamMember[] = [
@@ -62,10 +66,11 @@ const team: TeamMember[] = [
     bio: "Simbiat A. Lola, Founder & CEO, Cyntonisca Ltd | Lawyer | Legal Technologist | Systems Architect. Simbiat A. Lola is a lawyer, legal technologist and systems architect, and the Founder & CEO of Cyntonisca Ltd, a legal technology company focused on bridging the gap between law and technology through innovative digital solutions.",
   },
   {
-    name: "Adams Muhammed",
-    role: "Chief Technical Officer",
-    initials: "AM",
-    bio: "Adams is a passionate software engineer specialising in backend development. He works extensively with Node.js and PostgreSQL, building resilient APIs and dependable systems that scale.",
+    name: "Muhammad Abiodun Soluoku",
+    role: "Director of Research",
+    initials: "MS",
+    image: muhammadImage,
+    bio: "Muhammad Abiodun Soluoku is the Director of Research at Cyntonisca Limited, working on AI governance, data protection and digital infrastructure for the legal profession. He is a member of the NBA and MULAN.",
   },
   {
     name: "Emmanuel Oyeyipo",
@@ -79,6 +84,21 @@ const team: TeamMember[] = [
     role: "Product Designer",
     initials: "CE",
     bio: "Chioma leads product design at Cyntonisca, shaping how legal professionals experience our tools. She believes good design should feel invisible and simply work.",
+  },
+  {
+    name: "Mubaraq Ihima Salihu",
+    role: "Legal Technologist & Research Associate",
+    initials: "MS",
+    image: mubaraqImage,
+    bio: "Mubaraq Ihima Salihu is a legal practitioner, Legal Technologist and Research Associate at Cyntonisca Ltd, specialising in AI governance, data privacy and corporate commercial law to help modern businesses and startups scale compliantly.",
+  },
+  {
+    name: "Badiru Sulaiman Abiodun",
+    role: "Technology & Research Associate",
+    initials: "BA",
+    image: badiruImage,
+    imagePosition: "top",
+    bio: "Badiru Sulaiman Abiodun is a Technology and Research Associate in Cyntonisca's research department, a legal technology enthusiast and a communications professional. With an academic background in Demography and Social Statistics and a growing specialisation in law, technology and business, Badiru supports research and administrative coordination, professional communications, digital content management and organisational operations. Key interests include artificial intelligence, legal innovation, digital transformation and using emerging technology to solve practical legal problems.",
   },
 ];
 
@@ -97,8 +117,8 @@ export default function AboutPage() {
             <ScrollReveal delay={120} className="lg:pb-3">
               <p className="max-w-xl text-lg leading-8 text-[#45596a] sm:text-xl sm:leading-9">
                 We combine legal understanding, product thinking, and dependable
-                technology to help modern organisations work with greater clarity
-                and confidence.
+                technology to help organisations across Africa work with greater
+                clarity and confidence.
               </p>
             </ScrollReveal>
           </div>
@@ -225,8 +245,8 @@ export default function AboutPage() {
 
             <ScrollReveal delay={100} className="lg:pb-2">
               <p className="max-w-xl text-lg leading-8 text-[#45596a]">
-                A collaborative team of strategists, designers, developers, and
-                legal-minded problem solvers committed to useful, lasting work.
+                A collaborative team of strategists, researchers, designers,
+                developers, and legal-minded problem solvers committed to useful, lasting work.
               </p>
               <Link
                 href="/careers"
@@ -254,6 +274,7 @@ export default function AboutPage() {
                         placeholder="blur"
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                         className="object-cover object-center grayscale-[20%] transition duration-700 group-hover:scale-[1.025] group-hover:grayscale-0"
+                        style={{ objectPosition: member.imagePosition }}
                       />
                     ) : (
                       <div className="absolute inset-0 flex items-end bg-[linear-gradient(145deg,#d9e7ee_0%,#afc5d2_100%)] p-7">

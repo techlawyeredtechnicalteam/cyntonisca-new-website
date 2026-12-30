@@ -5,6 +5,8 @@ import logo from "../../public/images/logo.webp";
 const companyLinks = [
   { href: "/about", label: "About" },
   { href: "/projects", label: "Work" },
+  { href: "/projects#products", label: "Products" },
+  { href: "/#partnerships", label: "Partnerships" },
   { href: "/careers", label: "Careers" },
   { href: "/contact", label: "Contact" },
 ];
@@ -14,6 +16,8 @@ const serviceLinks = [
   { href: "/services/mobile-development", label: "Mobile development" },
   { href: "/services/legal-solutions", label: "Legal solutions" },
   { href: "/services/domain-email-management", label: "Digital infrastructure" },
+  { href: "/services/technical-support", label: "Technical support" },
+  { href: "/services/global-legal-digital-foundation-initiative", label: "Global Legal Digital Foundation Initiative" },
 ];
 
 export default function Footer() {
@@ -26,7 +30,7 @@ export default function Footer() {
               <Image src={logo} alt="Cyntonisca" className="h-[72px] w-[175px] object-cover object-center brightness-0 invert" sizes="175px" />
             </Link>
             <p className="mt-6 max-w-md text-sm leading-7 text-white/48">
-              Bridging law, technology, and innovation to create a smarter, more connected, and future-ready legal ecosystem.
+              Bridging law, technology, and innovation to create a smarter, more connected, and future-ready legal ecosystem across Africa.
             </p>
           </div>
 

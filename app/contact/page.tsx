@@ -35,7 +35,7 @@ export default function ContactPage() {
           <div className="absolute inset-0 bg-[#0b426c]/25" />
           <div className="absolute bottom-0 left-0 right-0 grid grid-cols-2 bg-[#0c2133]/85 text-white backdrop-blur-sm">
             <div className="border-r border-white/15 p-6"><Clock3 className="h-5 w-5 text-[#a9c8dc]" /><p className="mt-4 text-[10px] uppercase tracking-[0.18em] text-white/40">Availability</p><p className="mt-2 text-sm">Monday–Friday, 8am–5pm</p></div>
-            <div className="p-6"><MapPin className="h-5 w-5 text-[#a9c8dc]" /><p className="mt-4 text-[10px] uppercase tracking-[0.18em] text-white/40">Based in</p><p className="mt-2 text-sm">Nigeria · Working globally</p></div>
+            <div className="p-6"><MapPin className="h-5 w-5 text-[#a9c8dc]" /><p className="mt-4 text-[10px] uppercase tracking-[0.18em] text-white/40">Based in</p><p className="mt-2 text-sm">Nigeria · Working across Africa and beyond</p></div>
           </div>
         </div>
       </section>

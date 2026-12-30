@@ -41,7 +41,7 @@ const rightFeatures: Feature[] = [
     icon: Globe2,
     title: "Local Meets Global",
     description:
-      "We blend Nigerian legal requirements with global best practices to build secure, compliant, and future-ready legal solutions.",
+      "We blend African legal requirements with global best practices to build secure, compliant, and future-ready legal solutions.",
   },
   {
     icon: MonitorSmartphone,

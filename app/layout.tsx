@@ -8,7 +8,7 @@ import SmoothScroll from "./components/SmoothScroll";
 
 export const metadata: Metadata = {
   title: "Cyntonisca | Legal Technology Solutions",
-  description:  "Cyntonisca combines law and technology to deliver innovative solutions that make legal services more accessible, efficient, and effective.",
+  description:  "Cyntonisca combines law and technology to deliver innovative solutions that make legal services across Africa more accessible, efficient, and effective.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

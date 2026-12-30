@@ -92,12 +92,12 @@ export function HomeHero() {
               <SectionLabel light className="hero-reveal hero-delay-1 mb-6">Law, technology & innovation</SectionLabel>
 
               <h1 className="hero-reveal hero-delay-2 text-[clamp(3rem,7.8vw,6.75rem)] font-medium leading-[0.92] tracking-[-0.065em] text-white [text-shadow:0_3px_28px_rgba(0,0,0,0.62)]">
-                Legal expertise for a digital world.
+                Bridging the gap between law and technology.
               </h1>
 
               <div className="hero-reveal hero-delay-3 mt-7 flex max-w-2xl flex-col gap-6 border-t border-white/24 pt-6 sm:flex-row sm:items-end sm:justify-between">
                 <p className="max-w-xl text-sm leading-6 text-white sm:text-base sm:leading-7 [text-shadow:0_2px_18px_rgba(0,0,0,0.8)]">
-                  Cyntonisca combines legal understanding with product strategy and engineering to build clearer, smarter systems for modern legal work.
+                  Cyntonisca combines legal understanding with product strategy and engineering to build clearer, smarter systems for modern legal work across Africa.
                 </p>
 
                 <Link

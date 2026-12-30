@@ -9,7 +9,7 @@ import { services } from "../data/services";
 export const metadata: Metadata = {
   title: "Services | Cyntonisca",
   description:
-    "Explore Cyntonisca's web, mobile, legal, domain, and email services for modern organisations.",
+    "Explore Cyntonisca's web, mobile, legal, domain, email, and technical support services for modern organisations.",
 };
 
 export default function ServicesPage() {

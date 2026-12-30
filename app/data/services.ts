@@ -11,6 +11,10 @@ import {
   LayoutDashboard,
   TrendingUp,
   Handshake,
+  Globe2,
+  Headset,
+  Users,
+  Wrench,
   LucideIcon,
 } from "lucide-react";
 
@@ -22,6 +26,9 @@ export type Offering = {
 
 export type Service = {
   slug: string;
+  icon?: LucideIcon;
+  /** External page for the service, when there is one. */
+  link?: string;
   eyebrow: string;
   title: string;
   summary: string;
@@ -207,5 +214,62 @@ export const services: Service[] = [
           "We manage email hosting with built-in security, backups, and user access controls, protecting sensitive communications while ensuring reliable delivery and easy administration.",
       },
     ],
+  },
+  {
+    slug: "technical-support",
+    icon: Headset,
+    eyebrow: "Support",
+    title: "Technical Support",
+    summary:
+      "Dependable technical support for law firms, associations, and law communities.",
+    tone: "slate",
+    image: "/images/project.jpg",
+    imageAlt: "A technical specialist working at a computer in an operations room",
+    imagePosition: "center",
+    description:
+      "We provide technical support to law firms, associations, and law communities, so their people can stay focused on legal work.",
+    overview: [
+      "Legal organisations rely on technology every day, but few have the time to look after it. We provide technical support to law firms, associations, and law communities, with a team that understands both the systems and the profession using them.",
+    ],
+    outcomes: [
+      "A knowledgeable team to turn to when technology gets in the way",
+      "Support that understands how legal organisations work",
+      "More time for members and staff to focus on legal work",
+    ],
+    offerings: [
+      {
+        icon: Headset,
+        title: "Law Firms",
+        description: "Technical support for the digital tools and systems your practice uses.",
+      },
+      {
+        icon: Users,
+        title: "Associations",
+        description: "Technical support for bar and professional associations, their activities, and their members.",
+      },
+      {
+        icon: Wrench,
+        title: "Law Communities",
+        description: "Technical support for groups and networks that bring legal professionals together.",
+      },
+    ],
+  },
+  {
+    slug: "global-legal-digital-foundation-initiative",
+    icon: Globe2,
+    eyebrow: "Initiative",
+    title: "Global Legal Digital Foundation Initiative",
+    summary: "A United Nations approved initiative.",
+    tone: "dark",
+    image: "/images/touch.jpg",
+    imageAlt: "Two people in suits shaking hands",
+    imagePosition: "center",
+    description: "The Global Legal Digital Foundation Initiative is a United Nations approved initiative.",
+    // Client is supplying the full details and link: fill in overview, outcomes, offerings, and link.
+    overview: [
+      "The Global Legal Digital Foundation Initiative is a United Nations approved initiative. Contact us to find out more about it and how to take part.",
+    ],
+    outcomes: [],
+    offerings: [],
   },
 ];
