@@ -129,7 +129,7 @@ export default async function ServiceDetailPage({
             </p>
           </ScrollReveal>
 
-          <div className="mt-16 grid border-l border-t border-white/15 lg:grid-cols-3">
+          <div className={`mt-16 grid border-l border-t border-white/15 ${service.offerings.length === 4 ? "sm:grid-cols-2 xl:grid-cols-4" : "lg:grid-cols-3"}`}>
             {service.offerings.map((offering, index) => (
               <ScrollReveal
                 key={offering.title}

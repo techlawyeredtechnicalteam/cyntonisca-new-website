@@ -11,6 +11,7 @@ import {
   LayoutDashboard,
   TrendingUp,
   Handshake,
+  BrainCircuit,
   Globe2,
   Headset,
   Users,
@@ -148,6 +149,7 @@ export const services: Service[] = [
     outcomes: [
       "Clear commercial agreements that reflect how the business actually operates",
       "Stronger privacy and compliance foundations for digital products",
+      "Responsible use of AI, supported by clear governance",
       "Better protection for intellectual property and brand assets",
       "Reduced uncertainty around key business and technology decisions",
     ],
@@ -157,6 +159,12 @@ export const services: Service[] = [
         title: "Business Contracts & Agreements",
         description:
           "We draft and review contracts to protect your business interests, ensuring clarity and legal compliance in every agreement.",
+      },
+      {
+        icon: BrainCircuit,
+        title: "AI Governance",
+        description:
+          "We help organisations adopt artificial intelligence responsibly, with clear policies, accountability, and risk controls that respect data protection and professional duties.",
       },
       {
         icon: Lock,

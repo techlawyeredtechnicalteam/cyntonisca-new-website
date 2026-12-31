@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 
 const contactMethods = [
   { icon: Mail, label: "Email", title: "Start with an email", detail: "info@cyntonisca.com", href: "mailto:info@cyntonisca.com" },
-  { icon: Phone, label: "Phone", title: "Speak with our team", detail: "+234 916 150 6866", href: "tel:+2349161506866" },
-  { icon: MessageCircle, label: "WhatsApp", title: "Send us a message", detail: "+234 916 150 6866", href: "https://wa.me/2349161506866" },
+  { icon: Phone, label: "Phone", title: "Speak with our team", detail: "+234 704 307 2166", href: "tel:+2347043072166" },
+  { icon: MessageCircle, label: "WhatsApp", title: "Send us a message", detail: "+234 704 307 2166", href: "https://wa.me/2347043072166" },
 ];
 
 const conversationTopics = ["A new website or digital platform", "A mobile product", "Legal and compliance support", "Domain or business email management"];

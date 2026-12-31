@@ -49,13 +49,13 @@ const processSteps = [
 const serviceSummaries: Record<string, string> = {
   "web-development": "High-performance websites and web platforms that make complex services easier to understand and use.",
   "mobile-development": "Focused mobile experiences designed around real workflows, reliability, and long-term product growth.",
-  "legal-solutions": "Practical legal and compliance support that helps digital businesses move forward with confidence.",
+  "legal-solutions": "Practical legal, AI governance, and compliance support that helps digital businesses move forward with confidence.",
   "domain-email-management": "Dependable domains, branded email, and digital infrastructure managed without the technical burden.",
   "technical-support": "Technical support for law firms, associations, and law communities.",
   "global-legal-digital-foundation-initiative": "A United Nations approved initiative.",
 };
 
-const positioning = ["Legal insight", "Product strategy", "Design & engineering", "Digital transformation"];
+const positioning = ["Legal insight", "Product strategy", "Design & engineering", "AI governance"];
 
 export default function Home() {
   return (

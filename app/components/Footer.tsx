@@ -53,7 +53,7 @@ export default function Footer() {
           <p>&copy; Cyntonisca, {new Date().getFullYear()}. All rights reserved.</p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <a href="mailto:info@cyntonisca.com" className="transition-colors hover:text-white">info@cyntonisca.com</a>
-            <a href="https://wa.me/2349161506866" className="transition-colors hover:text-white">WhatsApp</a>
+            <a href="https://wa.me/2347043072166" className="transition-colors hover:text-white">WhatsApp</a>
             <span>Lagos, Nigeria</span>
           </div>
         </div>
